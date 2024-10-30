@@ -13,8 +13,7 @@ conda install --channel=conda-forge --no-deps --name=mne mne-bids
 ```
 4. Install the [`MNE-BIDS-Pipeline`](https://mne.tools/mne-bids-pipeline/stable/getting_started/install.html) in the `mne` environment
 ```Bash
-conda install --channel=conda-forge mamba  # Recommended
-mamba install --override-channels --channel=conda-forge --name=mne mne-bids-pipeline
+conda install --channel=conda-forge --name=mne mne-bids-pipeline
 ```
 To test the installation:
 ```Bash
