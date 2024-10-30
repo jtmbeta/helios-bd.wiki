@@ -17,6 +17,7 @@ conda install --channel=conda-forge --name=mne mne-bids-pipeline
 ```
 To test the installation:
 ```Bash
+conda activate mne
 mne_bids_pipeline --version
 ```
 5. Install [`MNE-ICALabel`](https://mne.tools/mne-icalabel/stable/index.html) for automated labeling of ICA components
