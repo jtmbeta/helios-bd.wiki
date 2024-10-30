@@ -1,5 +1,6 @@
 This page outlines the steps for preparing to analyze EEG data with the MNE-BIDS-Pipeline
 
+# Installing the software
 1. [Download and install Anaconda](https://www.anaconda.com/download)
 2. Open an Anaconda prompt and install [`mne`](https://mne.tools/stable/install/index.html) with full dependencies in its own environment
 ```Bash
@@ -23,3 +24,6 @@ To test the installation:
 ```Bash
 mne_icalabel-sys_info
 ```
+# Convert data to BIDS format
+
+# Configure the pipeline
