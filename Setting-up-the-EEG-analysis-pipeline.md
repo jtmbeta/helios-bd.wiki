@@ -247,7 +247,7 @@ First, run the preprocessing stage.
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py' --steps=preprocessing
 ```
 
-Now label the ICA components with the following script (adapt as necessary)
+Now label the ICA components with the following script (adapt as necessary).
 
 ```Python
 # -*- coding: utf-8 -*-
@@ -319,7 +319,7 @@ for sub in subjects:
         index=False,
     )
 ```
-Now run the full pipeline:
+Now run the full pipeline.
 ```Bash
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py'
 ```
