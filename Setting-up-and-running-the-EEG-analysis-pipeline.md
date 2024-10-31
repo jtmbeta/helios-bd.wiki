@@ -409,7 +409,7 @@ for sub in subjects:
         index=False,
     )
 ```
-Now run the full pipeline.
+Now run the full pipeline. This time, ICA components labelled as bad (i.e., channel noise, eye blinks, heart beat, etc.) will be rejected.
 ```Bash
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py'
 ```
