@@ -1,7 +1,8 @@
-This page outlines the steps for setting up and running the MNE-BIDS-Pipeline to analyse EEG data for the HELIOS-BD project.
+This page outlines the steps for setting up and running the MNE-BIDS-Pipeline to process EEG data for the HELIOS-BD project.
 
 # Installing the software
 1. [Download and install Anaconda](https://www.anaconda.com/download)
+
 2. Open an Anaconda prompt and install [`mne`](https://mne.tools/stable/install/index.html) with full dependencies in its own environment
 ```Bash
 conda update --name=base conda  # Update conda first
@@ -324,6 +325,9 @@ reject = "autoreject_local"  # Before and after ICA recommended
 # Sensor level analysis
 contrasts = [("Lum", "S"), ("Lum", "LM"), ("LM", "S")]
 
+# No source estimation
+run_source_estimation = False
+
 # Execution
 n_jobs = 4
 ```
@@ -331,7 +335,7 @@ n_jobs = 4
 # Running the pipeline
 For more information on how to run the `MNE-BIDS-Pipeline`, see the documentation online. Here is how I do it.
 
-First, run the preprocessing stage.
+First, run the preprocessing stage. 
 
 ```Bash
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py' --steps=preprocessing
@@ -409,7 +413,7 @@ for sub in subjects:
         index=False,
     )
 ```
-Now run the full pipeline. This time, ICA components labelled as bad (i.e., channel noise, eye blinks, heart beat, etc.) will be rejected.
+Finally, run the full pipeline. This time, ICA components labelled as bad (i.e., channel noise, eye blinks, heart beat, etc.) will be rejected.
 ```Bash
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py'
 ```
