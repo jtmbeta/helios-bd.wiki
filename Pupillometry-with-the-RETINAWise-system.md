@@ -3,6 +3,8 @@ The RetinaWISE pupillometer (Oculox Technologies, Switzerland) is a state-of-the
 
 # Calibrating the system
 
+# Creating the protocols
+
 # Testing participants
 
 The following steps outline the procedure for running the HELIOS-BD pupillometry protocol. 
