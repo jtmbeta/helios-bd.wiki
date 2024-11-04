@@ -232,7 +232,7 @@ with open(desc_json_path, "r", encoding="utf-8-sig") as fid:
 
 # Configure the pipeline
 
-The `MNE-BIDS-Pipeline` uses a single configuration file to set the parameters necessary for the EEG analysis. You can read more about all of the available options [here](https://mne.tools/mne-bids-pipeline/stable/settings/general.html). The script below is configured to process the VEP or SSVEP data for a selection of subjects. Simply set the `Subjects` and `task` parameter accordingly before proceeding to the next step and running the pipeline.
+The `MNE-BIDS-Pipeline` uses a single configuration file to set the parameters necessary for the EEG analysis. You can read more about all of the available options [here](https://mne.tools/mne-bids-pipeline/stable/settings/general.html). The script below is configured to process the VEP or SSVEP data for a selection of subjects. Simply set the `Subjects` and `task` parameter accordingly before proceeding to the next step and running the pipeline. Note that, by passing al list of subjects, you can process up to four subjects in parallel.
 
 ```Python
 # -*- coding: utf-8 -*-
@@ -333,15 +333,15 @@ n_jobs = 4
 ```
 
 # Running the pipeline
-For more information on how to run the `MNE-BIDS-Pipeline`, see the documentation online. Here is how I do it.
+For more information on how to run the `MNE-BIDS-Pipeline` and what happens at the various processing stages, see the documentation online. The following three steps work well for our needs. 
 
-First, run the preprocessing stage. 
+1. First, run the preprocessing stage. 
 
 ```Bash
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py' --steps=preprocessing
 ```
 
-Now label the ICA components with the following script (adapt as necessary).
+2. Now label the ICA components with the following script (adapt as necessary). See the [`MNE-ICALabel`](https://mne.tools/mne-icalabel/stable/index.html) documentation for further information. 
 
 ```Python
 # -*- coding: utf-8 -*-
@@ -372,8 +372,6 @@ import mne_icalabel
 subjects = [
     "3014"
 ]
-
-#subjects = ["3001","3011","3012"]
 
 # bids_root = op.join("../helios_bd_eeg/derivatives")
 # subject = '1005'
@@ -413,7 +411,8 @@ for sub in subjects:
         index=False,
     )
 ```
-Finally, run the full pipeline. This time, ICA components labelled as bad (i.e., channel noise, eye blinks, heart beat, etc.) will be rejected.
+
+3. Finally, run the full pipeline. This time, ICA components labelled as bad (i.e., channel noise, eye blinks, heart beat, etc.) will be rejected.
 ```Bash
 mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py'
 ```
