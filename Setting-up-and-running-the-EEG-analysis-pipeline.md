@@ -338,7 +338,7 @@ For more information on how to run the `MNE-BIDS-Pipeline` and what happens at t
 1. First, run the preprocessing stage. 
 
 ```Bash
-mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py' --steps=preprocessing
+mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01_mne_bids_config.py' --steps=preprocessing
 ```
 
 2. Now label the ICA components with the following script (adapt as necessary). See the [`MNE-ICALabel`](https://mne.tools/mne-icalabel/stable/index.html) documentation for further information. 
@@ -414,5 +414,5 @@ for sub in subjects:
 
 3. Finally, run the full pipeline. This time, ICA components labelled as bad (i.e., channel noise, eye blinks, heart beat, etc.) will be rejected.
 ```Bash
-mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01a_mne_bids_config_ssvep.py'
+mne_bids_pipeline 'C:\Users\jmarti2\OneDrive - University of Edinburgh\wellcome\scripts\01_mne_bids_config.py'
 ```
